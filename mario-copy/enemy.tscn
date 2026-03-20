@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://pdr71jggb42y"]
+
+[ext_resource type="Script" uid="uid://dx4pfkujubqyk" path="res://enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://c41dpypyk11hm" path="res://M01/stuff.svg" id="1_7k104"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gyqm"]
+size = Vector2(52, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qi2p4"]
+size = Vector2(43, 31)
+
+[node name="enemy" type="CharacterBody2D" unique_id=2017726119]
+script = ExtResource("1_4gyqm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1400008042]
+texture = ExtResource("1_7k104")
+region_enabled = true
+region_rect = Rect2(64, 0, 64, 128)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2039547492]
+position = Vector2(1, 21)
+shape = SubResource("RectangleShape2D_4gyqm")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=584847241]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=506963188]
+position = Vector2(3.5, -29.5)
+shape = SubResource("RectangleShape2D_qi2p4")
+
+[node name="groundcheck" type="RayCast2D" parent="." unique_id=336677837]
+position = Vector2(-32, 56)
+target_position = Vector2(0, 20)

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://pgostkbravu7"]
+
+[ext_resource type="Script" uid="uid://kqxaeb7sx0hp" path="res://scenes.gd" id="1_f3u8r"]
+[ext_resource type="Texture2D" uid="uid://csdenvw0w7am7" path="res://M01/my-friend-asked-me-to-draw-his-hayabusa-in-pixel-art-style-v0-joakremh0khf1.png" id="1_rye2q"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n2agi"]
+font_size = 64
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rye2q"]
+font_size = 24
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f3u8r"]
+bg_color = Color(1, 0, 0, 1)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[node name="scenes" type="CanvasLayer" unique_id=1217468480]
+script = ExtResource("1_f3u8r")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=784820503]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_rye2q")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1482143887]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="title" type="Label" parent="VBoxContainer" unique_id=1846722824]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Title"
+label_settings = SubResource("LabelSettings_n2agi")
+
+[node name="message" type="Label" parent="VBoxContainer" unique_id=3473149]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "message"
+label_settings = SubResource("LabelSettings_rye2q")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=491921216]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_f3u8r")
+text = "button
+"
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]

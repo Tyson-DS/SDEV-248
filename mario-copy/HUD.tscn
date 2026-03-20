@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://phubbelsn3nl"]
+
+[ext_resource type="Script" uid="uid://b4uxlekcf8u0h" path="res://hud.gd" id="1_k5de2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5xyro"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_k5de2"]
+font_size = 32
+
+[node name="HUD" type="CanvasLayer" unique_id=230269022]
+script = ExtResource("1_k5de2")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1131719289]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+
+[node name="score" type="Label" parent="HBoxContainer" unique_id=256517397]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_5xyro")
+
+[node name="lifes" type="Label" parent="HBoxContainer" unique_id=13572111]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 2
+text = "lives: 3"
+label_settings = SubResource("LabelSettings_k5de2")
